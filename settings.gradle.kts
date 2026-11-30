@@ -2,8 +2,16 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        maven("https://papermc.io/repo/repository/maven-public/")
+        maven("https://repo.papermc.io/repository/maven-public/")
         mavenCentral()
+    }
+
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "io.papermc.paperweight.userdev") {
+                useModule("io.papermc:paperweight-userdev:${requested.version}")
+            }
+        }
     }
 
     plugins {
@@ -13,6 +21,6 @@ pluginManagement {
     }
 }
 
-rootProject.name = "xc-plugin"
+rootProject.name = "minecraft-xc"
 
 include("xc", "xv")
