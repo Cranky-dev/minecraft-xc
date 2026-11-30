@@ -22,19 +22,29 @@ jobs:
           java-version: '17'
           distribution: temurin
 
-      - name: Setup Gradle
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build XC and XV
-        run: ./gradlew -P1.18 build
+        run: gradle build
 
-      - name: Prepare release artifacts
+      - name: Collect plugin JARs
         run: |
           mkdir -p release-artifacts
-          cp xc/build/libs/*.jar release-artifacts/
-          cp xv/build/libs/*.jar release-artifacts/
 
-      - name: Upload XC and XV
+          find xc/build/libs -maxdepth 1 -type f -name '*.jar' \
+            ! -name '*-sources.jar' \
+            ! -name '*-javadoc.jar' \
+            -exec cp {} release-artifacts/ \;
+
+          find xv/build/libs -maxdepth 1 -type f -name '*.jar' \
+            ! -name '*-sources.jar' \
+            ! -name '*-javadoc.jar' \
+            -exec cp {} release-artifacts/ \;
+
+          ls -lh release-artifacts/
+
+      - name: Publish XC and XV
         uses: softprops/action-gh-release@v2
         with:
           files: release-artifacts/*.jar
