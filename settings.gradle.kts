@@ -2,6 +2,7 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
+        maven("https://mvn.lumine.io/repository/maven-public/")
         maven("https://repo.papermc.io/repository/maven-public/")
         mavenCentral()
     }
@@ -9,7 +10,9 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.id == "io.papermc.paperweight.userdev") {
-                useModule("io.papermc:paperweight-userdev:1.3.8")
+                useModule(
+                    "io.papermc.paperweight:paperweight-userdev:${requested.version}"
+                )
             }
         }
     }
