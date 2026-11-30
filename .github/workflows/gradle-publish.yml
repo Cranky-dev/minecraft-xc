@@ -28,23 +28,21 @@ jobs:
       - name: Build XC and XV
         run: gradle build
 
-      - name: Collect plugin JARs
+      - name: Collect JARs
         run: |
           mkdir -p release-artifacts
 
-          find xc/build/libs -maxdepth 1 -type f -name '*.jar' \
+          find xc/build/libs -maxdepth 1 -name '*.jar' \
             ! -name '*-sources.jar' \
-            ! -name '*-javadoc.jar' \
             -exec cp {} release-artifacts/ \;
 
-          find xv/build/libs -maxdepth 1 -type f -name '*.jar' \
+          find xv/build/libs -maxdepth 1 -name '*.jar' \
             ! -name '*-sources.jar' \
-            ! -name '*-javadoc.jar' \
             -exec cp {} release-artifacts/ \;
 
-          ls -lh release-artifacts/
+          test -n "$(find release-artifacts -name '*.jar' -print -quit)"
 
-      - name: Publish XC and XV
+      - name: Upload release artifacts
         uses: softprops/action-gh-release@v2
         with:
           files: release-artifacts/*.jar
