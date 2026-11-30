@@ -9,7 +9,7 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.id == "io.papermc.paperweight.userdev") {
-                useModule("io.papermc:paperweight-userdev:${requested.version}")
+                useModule("io.papermc:paperweight-userdev:1.3.8")
             }
         }
     }
