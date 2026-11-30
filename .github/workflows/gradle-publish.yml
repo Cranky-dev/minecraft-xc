@@ -24,21 +24,27 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '7.4.2'
+
+      - name: Verify Gradle
+        run: gradle --version
 
       - name: Build XC and XV
-        run: gradle build
+        run: gradle -P1.18 build
 
       - name: Collect JARs
         run: |
           mkdir -p release-artifacts
 
-          find xc/build/libs -maxdepth 1 -name '*.jar' \
+          find xc/build/libs xv/build/libs \
+            -maxdepth 1 -type f -name '*.jar' \
             ! -name '*-sources.jar' \
+            ! -name '*-javadoc.jar' \
             -exec cp {} release-artifacts/ \;
 
-          find xv/build/libs -maxdepth 1 -name '*.jar' \
-            ! -name '*-sources.jar' \
-            -exec cp {} release-artifacts/ \;
+          echo "Release artifacts:"
+          ls -lh release-artifacts/
 
           test -n "$(find release-artifacts -name '*.jar' -print -quit)"
 
